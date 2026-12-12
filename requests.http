@@ -1,0 +1,38 @@
+@host = http://localhost:5080
+
+### Servicio 1 - filtros combinados
+GET {{host}}/api/productos/buscar?categoriaId=3&precioMax=400&soloDisponibles=true
+
+### Servicio 1 - por término
+GET {{host}}/api/productos/buscar?termino=laptop
+
+### Servicio 2 - compra exitosa (201)
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{ "clienteNombre": "Ana Pérez", "clienteEmail": "ana@correo.com",
+  "items": [ { "productoId": 1, "cantidad": 2 }, { "productoId": 5, "cantidad": 3 } ] }
+
+### Servicio 2 - stock insuficiente (409)
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{ "clienteNombre": "Luis Rojas", "clienteEmail": "luis@correo.com",
+  "items": [ { "productoId": 4, "cantidad": 50 } ] }
+
+### Servicio 2 - producto inexistente (404)
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{ "clienteNombre": "Luis Rojas", "clienteEmail": "luis@correo.com",
+  "items": [ { "productoId": 999, "cantidad": 1 } ] }
+
+### Servicio 2 - Zero Trust: el "precio" enviado se ignora
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{ "clienteNombre": "Hacker", "clienteEmail": "h@correo.com",
+  "items": [ { "productoId": 3, "cantidad": 1, "precio": 0.01 } ] }
+
+### Servicio 3 - resumen
+GET {{host}}/api/reportes/resumen-ecommerce
